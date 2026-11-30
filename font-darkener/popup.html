@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Font Darkener</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" width="22" height="22" alt="">
+    <h1>Font Darkener</h1>
+    <label class="switch" title="Enable everywhere"><input type="checkbox" id="enabled"><span></span></label>
+  </header>
+
+  <section class="row">
+    <div>
+      <div class="lbl">This site</div>
+      <div class="sub" id="host">—</div>
+      <div class="sub" id="stats"></div>
+    </div>
+    <label class="switch" title="Enable on this site"><input type="checkbox" id="site"><span></span></label>
+  </section>
+
+  <section class="dep presets">
+    <button data-p="gentle">Gentle</button><button data-p="dark">Dark</button><button data-p="black">Black</button><button data-p="max">Max</button>
+  </section>
+
+  <section class="dep">
+    <div class="lbl">Darkness <output id="strengthOut"></output></div>
+    <input type="range" id="strength" min="0" max="100" step="5">
+    <table id="preview">
+      <thead><tr><th>Sample</th><th>Before</th><th>After</th><th>Contrast</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <label class="check"><input type="checkbox" id="darkenColored"> Darken links &amp; colored text fully</label>
+  </section>
+
+  <section class="dep">
+    <div class="row"><div class="lbl">Replacement font</div>
+    <select id="font"><option value="">Keep site fonts</option></select></div>
+    <div id="fontSample">The quick brown fox jumps over 0123 — Il1 O0 rn m</div>
+    <div class="sub">Bundled, high-legibility variable fonts. Code and icon fonts are never replaced.</div>
+  </section>
+
+  <section class="row dep">
+    <div class="lbl">Minimum weight</div>
+    <select id="minWeight">
+      <option value="0">Off</option>
+      <option value="400">400 Regular</option>
+      <option value="450">450 Book</option>
+      <option value="500">500 Medium</option>
+      <option value="550">550</option>
+      <option value="600">600 Semibold</option>
+      <option value="700">700 Bold</option>
+    </select>
+  </section>
+
+  <section class="dep">
+    <div class="lbl">Glyph thickening <output id="strokeOut"></output></div>
+    <input type="range" id="stroke" min="0" max="0.6" step="0.05">
+    <div class="sub">Adds a hairline outline to every glyph — best fix for thin fonts on OLED/grayscale AA.</div>
+  </section>
+
+  <footer>Toggle: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> <a href="#" id="reset">Reset</a></footer>
+
+  <script src="color.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
